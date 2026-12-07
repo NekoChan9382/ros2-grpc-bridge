@@ -7,15 +7,27 @@ service RosBridge {
   rpc Subscribe(SubscribeRequest) returns (stream TopicMessage);
 }
 
+message QoS {
+  enum Profile {
+    PROFILE_UNSPECIFIED = 0;
+    PROFILE_DEFAULT = 1;
+    PROFILE_SENSOR_DATA = 2;
+  }
+
+  Profile profile = 1;
+}
+
 message TopicMessage {
   string topic = 1;
   string type = 2;
   bytes json = 3;
+  QoS qos = 4;
 }
 
 message SubscribeRequest {
   string topic = 1;
   string type = 2;
+  QoS qos = 3;
 }
 
 message PublishResponse {
